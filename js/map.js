@@ -17,6 +17,20 @@ async function boot() {
   const sea = new T.Mesh(new T.PlaneGeometry(16000, 16000), new T.MeshBasicMaterial({ color: '#143f52' }));
   sea.rotation.x = -Math.PI / 2; sea.position.y = -3; scene.add(sea);
   const grids = {}, mats = [], zoomU = { value: 0 };
+  // Sun: direction and colour for the lit and shaded slopes. Set per day from the date, latitude and a chosen clock time.
+  const LU = { uSun: { value: new T.Vector3(-.6, .5, -.62).normalize() }, uLit: { value: new T.Vector3(1.06, 1.03, .98) }, uShd: { value: new T.Vector3(.86, .9, .97) } };
+  const LT = { sun: LU.uSun.value.clone(), lit: LU.uLit.value.clone(), shd: LU.uShd.value.clone(), on: false };
+  const HOUR = { 1: 19.9, 2: 10, 3: 13, 4: 7.45, 5: 17.5, 6: 16, 7: 9.5, 8: 17, 9: 19.2, 10: 12, 11: 15, 12: 14, 13: 11.5, 14: 13.5, 15: 20.6, 16: 9 };
+  const lit = document.getElementById('lit'), mix3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  function light(n, lat) {
+    let dir = [-.6, .5, -.62], s = .8;
+    if (n) { const doy = 7 + n, dec = -23.44 * Math.cos(2 * Math.PI / 365 * (doy + 10)) * Math.PI / 180, phi = lat * Math.PI / 180, H = (HOUR[n] + 3 - 70 / 15 - .15 - 12) * 15 * Math.PI / 180;
+      const e = -Math.cos(dec) * Math.sin(H), no = Math.cos(phi) * Math.sin(dec) - Math.sin(phi) * Math.cos(dec) * Math.cos(H), u = Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H);
+      const el = Math.asin(Math.max(-1, Math.min(1, u))) * 180 / Math.PI; s = Math.min(1, Math.max(0, (el - 3) / 27)); s = s * s * (3 - 2 * s); dir = [e, Math.max(.06, u), -no]; }
+    LT.sun.set(...dir).normalize(); LT.lit.set(...mix3([1.3, .93, .64], [1.06, 1.03, .98], s)); LT.shd.set(...mix3([.48, .54, .8], [.86, .9, .97], s)); LT.on = true;
+    if (lit) { const h = HOUR[n]; lit.textContent = n ? `Lit as at ${Math.floor((h + 11) % 12) + 1}:${String(Math.round(h % 1 * 60)).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}` : ''; }
+    need();
+  }
   const loadTex = u => new Promise((ok, no) => new T.TextureLoader().load(u, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); ok(t); }, undefined, no));
 
   function build(name, g, tex, fade) {
@@ -33,17 +47,17 @@ async function boot() {
     }
     const idx = new Uint32Array((W - 1) * (N - 1) * 6);
     for (let j = 0, k = 0; j < N - 1; j++) for (let i = 0; i < W - 1; i++) { const a = j * W + i, b = a + 1, c = a + W, d = c + 1; idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d; }
-    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); geo.setAttribute('color', new T.BufferAttribute(col, 4)); geo.setIndex(new T.BufferAttribute(idx, 1)); geo.computeBoundingSphere();
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); geo.setAttribute('color', new T.BufferAttribute(col, 4)); geo.setIndex(new T.BufferAttribute(idx, 1)); geo.computeVertexNormals(); geo.computeBoundingSphere();
     const m = new T.MeshBasicMaterial({ map: tex, vertexColors: true, transparent: true, depthWrite: top }); mats.push(m);
-    if (top) m.onBeforeCompile = sh => { // fine grain that fades in up close
-      sh.uniforms.uZ = zoomU; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = position;');
+    m.onBeforeCompile = sh => { // sun on the slopes, plus fine grain that fades in up close
+      sh.uniforms.uZ = zoomU; Object.assign(sh.uniforms, LU); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = position; vN = normal;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vW; uniform float uZ;
+varying vec3 vW; varying vec3 vN; uniform float uZ; uniform vec3 uSun; uniform vec3 uLit; uniform vec3 uShd;
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float rg(vec2 p){float a=0.,w=.5;for(int i=0;i<4;i++){a+=w*(1.-abs(vn(p)*2.-1.));p=mat2(1.6,1.2,-1.2,1.6)*p;w*=.5;}return a;}`)
       .replace('#include <map_fragment>', `#include <map_fragment>
-{ vec3 c0=diffuseColor.rgb; float water=smoothstep(.02,.10,min(c0.g,c0.b)-c0.r)*step(c0.r,.22); vec2 q=mod(vW.xz,512.); float n=rg(q*.55), m=rg(q*.55+vec2(.16,.16)); float k=clamp((n-m)*1.25,-.16,.16)+(vn(q*2.3)-.5)*.05; diffuseColor.rgb*=1.+k*uZ*(1.-water); }`); };
+{ vec3 c0=diffuseColor.rgb; float water=smoothstep(.02,.10,min(c0.g,c0.b)-c0.r)*step(c0.r,.22); vec2 q=mod(vW.xz,512.); float n=rg(q*.55), m=rg(q*.55+vec2(.16,.16)); float k=clamp((n-m)*1.25,-.16,.16)+(vn(q*2.3)-.5)*.05; diffuseColor.rgb*=1.+k*uZ*(1.-water)*${top ? '1.' : '0.'}; float sf=dot(normalize(vN),uSun)-uSun.y; diffuseColor.rgb*=mix(uShd,uLit,smoothstep(-.2,.2,sf)); }`); };
     const mesh = new T.Mesh(geo, m); mesh.renderOrder = top ? 2 : 1; scene.add(mesh); need();
   }
   function hAt(x, y) {
@@ -99,20 +113,20 @@ float rg(vec2 p){float a=0.,w=.5;for(int i=0;i<4;i++){a+=w*(1.-abs(vn(p)*2.-1.))
     const f = { ...S }, far = Math.hypot(to.x - f.x, to.z - f.z); tw = { f, to, t0: performance.now(), ms: ms + Math.min(1600, far * .7), bump: Math.max(0, far * .75 - Math.max(f.d, to.d) * .4) }; need();
   }
   const bbox = pts => { const b = [1e9, -1e9, 1e9, -1e9]; for (const [x, y] of pts) { b[0] = Math.min(b[0], x); b[1] = Math.max(b[1], x); b[2] = Math.min(b[2], y); b[3] = Math.max(b[3], y); } return b; };
-  const TINT = { 1: '#ffe9d8', 4: '#ffe4d6', 13: '#fff0ec', 14: '#e8eef2' }, AZ = { 3: -.25, 4: .15, 6: .3, 7: .35, 8: -.2, 9: .12, 10: .45, 11: -.12, 12: .4, 13: .5, 14: -.2, 15: .25, 16: 0 };
+  const TINT = {}, AZ = { 3: -.25, 4: .15, 6: .3, 7: .35, 8: -.2, 9: .12, 10: .45, 11: -.12, 12: .4, 13: .5, 14: -.2, 15: .25, 16: 0 };
   function sky(zone) { const s = window.TRIP.sky[zone]; stage.style.background = `linear-gradient(${s[0]},${s[1]} 45%,${s[1]})`; fogTo.set(s[1]); need(); }
   const fogTo = new T.Color('#cfe6e6');
 
   const api = {
     ready: false,
-    overview(ms) { hero = false; day = 0; api.cur = () => api.overview(0); sky('lake'); tintTo.set('#fff'); drawRoute(); setLabels([['SPA', 'San Pedro de Atacama', 1], ['TRQ', 'Marble Caves', 1], ['CHA', 'El Chaltén', 1], ['BASE', 'The towers', 1], ['PDEL', 'Strait of Magellan', 1], ['USH', 'Ushuaia', 1]]); go(view([-260, 420, -6130, -2450], 1.02, 0, 1.08), ms); },
-    hero() { hero = true; day = 0; api.cur = () => api.hero(); sky('lake'); tintTo.set('#fff'); drawRoute(); setLabels(W > 700 ? [['TRQ', 'Marble Caves', 1], ['CHA', 'El Chaltén', 1], ['BASE', 'The towers', 1], ['PDEL', 'Strait of Magellan', 1], ['USH', 'Ushuaia', 1]] : [['TRQ', 'Marble Caves', 1], ['CHA', 'El Chaltén', 1], ['USH', 'Ushuaia', 1]]);
+    overview(ms) { light(0); hero = false; day = 0; api.cur = () => api.overview(0); sky('lake'); tintTo.set('#fff'); drawRoute(); setLabels([['SPA', 'San Pedro de Atacama', 1], ['TRQ', 'Marble Caves', 1], ['CHA', 'El Chaltén', 1], ['BASE', 'The towers', 1], ['PDEL', 'Strait of Magellan', 1], ['USH', 'Ushuaia', 1]]); go(view([-260, 420, -6130, -2450], 1.02, 0, 1.08), ms); },
+    hero() { light(0); hero = true; day = 0; api.cur = () => api.hero(); sky('lake'); tintTo.set('#fff'); drawRoute(); setLabels(W > 700 ? [['TRQ', 'Marble Caves', 1], ['CHA', 'El Chaltén', 1], ['BASE', 'The towers', 1], ['PDEL', 'Strait of Magellan', 1], ['USH', 'Ushuaia', 1]] : [['TRQ', 'Marble Caves', 1], ['CHA', 'El Chaltén', 1], ['USH', 'Ushuaia', 1]]);
       const wide = W / Hh > 1.1; Object.assign(S, wide ? { x: 20, z: wz(-5640), d: 1230, az: -.42, p: .66 } : { x: 52, z: wz(-5665), d: 2020, az: -.2, p: .8 }); base = { ...S }; pad.t = W > 700 ? 200 : Hh * .4; tw = null; need(); },
     day(n, split, ms) {
       pad.t = 0; hero = false; day = n; variant = split; api.cur = () => api.day(n, split, 0); const d = window.TRIP.days[n - 1], v = split && window.TRIP.split[n] || {}; sky(v.zone || d.zone); tintTo.set(TINT[n] || '#fff'); drawRoute();
       setLabels((v.pts || d.pts).map(p => [...p, 1])); grow = still ? 1 : 0; growT = performance.now() + (still ? 0 : 900);
       const leg = data.legs[v.leg || n]; let b = n === 5 ? [-330, 420, -5200, -2450] : n === 16 ? [-160, 330, -6120, -5700] : bbox(leg);
-      go(view(b, n === 5 ? 1.0 : (b[1] - b[0] + b[3] - b[2] > 500 ? .92 : .78), AZ[n] || 0, 1.3), ms); if (n === 5) setLabels([['CJC', 'Calama', 1], [[36.5, -3705], 'Santiago', 1], ['BBA', 'Balmaceda', 1], ['COY', 'Coyhaique', 0]]);
+      light(n, (n === 5 ? -45.6 : (b[2] + b[3]) / 2 / 111)); go(view(b, n === 5 ? 1.0 : (b[1] - b[0] + b[3] - b[2] > 500 ? .92 : .78), AZ[n] || 0, 1.3), ms); if (n === 5) setLabels([['CJC', 'Calama', 1], [[36.5, -3705], 'Santiago', 1], ['BBA', 'Balmaceda', 1], ['COY', 'Coyhaique', 0]]);
     },
     resize() { const r = stage.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; if (Math.abs(r.width - W) < 1 && Math.abs(r.height - Hh) < 1) return; const wasW = W; W = r.width; Hh = r.height; R.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); lines.children.forEach(l => l.material.resolution.set(W, Hh)); if (api.cur && api.ready) { if (!hero || Math.abs(wasW - W) > 2) api.cur(); } need(); },
     zoom(k) { S.d = Math.min(3800, Math.max(90, S.d * k)); tw = null; need(); }
@@ -140,6 +154,7 @@ float rg(vec2 p){float a=0.,w=.5;for(int i=0;i<4;i++){a+=w*(1.-abs(vn(p)*2.-1.))
     if (grow < 1 && now > growT) { grow = Math.min(1, (now - growT) / 1500); dirty = 2; }
     if (scene.fog.color.getHex() !== fogTo.getHex()) { scene.fog.color.lerp(fogTo, still ? 1 : .08); dirty = Math.max(dirty, 1); if (Math.abs(scene.fog.color.r - fogTo.r) + Math.abs(scene.fog.color.g - fogTo.g) + Math.abs(scene.fog.color.b - fogTo.b) < .01) scene.fog.color.copy(fogTo); }
     if (tint.getHex() !== tintTo.getHex()) { tint.lerp(tintTo, still ? 1 : .06); if (Math.abs(tint.g - tintTo.g) + Math.abs(tint.b - tintTo.b) < .01) tint.copy(tintTo); mats.forEach(m => m.color.copy(tint)); dirty = Math.max(dirty, 1); }
+    if (LT.on) { const k = still ? 1 : .07, a = LU.uSun.value, b = LU.uLit.value, c = LU.uShd.value; a.lerp(LT.sun, k).normalize(); b.lerp(LT.lit, k); c.lerp(LT.shd, k); if (a.distanceTo(LT.sun) + b.distanceTo(LT.lit) + c.distanceTo(LT.shd) < .004) { a.copy(LT.sun); b.copy(LT.lit); c.copy(LT.shd); LT.on = false; } dirty = Math.max(dirty, 1); }
     if (dirty <= 0) return; dirty--; last = now;
     if (grown) for (const l of grown) { const n = l.geometry.attributes.instanceStart.count; l.geometry.instanceCount = Math.max(0, Math.round(n * (grow < 1 ? ease(grow) : 1))); }
     const cy = Math.sin(S.p) * S.d, r = Math.cos(S.p) * S.d; cam.position.set(S.x + Math.sin(S.az) * r, cy, S.z + Math.cos(S.az) * r); cam.lookAt(S.x, 0, S.z);
