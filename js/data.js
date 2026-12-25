@@ -162,12 +162,14 @@ TRIP.split = {
     pts:[['GREG','Gobernador Gregores'],['TRES','Tres Lagos'],['CHA','El Chaltén']] }
 };
 
-TRIP.stops = { // lo and hi: two rooms a night, built from the shortlist. Picks: [name, price seen per room, why]. Checked December 24, 2026.
-  sp:{n:'San Pedro de Atacama',lo:260,hi:480,when:'Four nights, so this choice matters most. Stay in the walkable center: the guide does the driving.',
+TRIP.stops = { // lo and hi: the group's cost per night, built from the shortlist. homes: whole places on Airbnb, [name, total seen for the same dates in January 2027, why, link]. Picks: [name, price seen per room, why]. Checked December 24, 2026.
+  sp:{n:'San Pedro de Atacama',lo:100,hi:480,when:'Four nights, so this choice matters most. Stay in the walkable center: the guide does the driving.',
+    homes:[['Rustic cabin, one block from downtown','$386 for 4 nights','Three bedrooms, five beds, a fire pit. Rated 4.82 by 125 guests.','https://www.airbnb.com/rooms/547069318069201340'],['Andean-style cabin with a garden','$424 for 4 nights','Two bedrooms, five beds, a BBQ. Rated 4.82 by 343 guests.','https://www.airbnb.com/rooms/19768032'],['Downtown house with daily breakfast','$800 for 4 nights','Two bedrooms, two baths. Rated 4.93 by 14 guests.','https://www.airbnb.com/rooms/1303769061796498076']],
     picks:[['Hotel Diego de Almagro','from $159','In the very center, built from volcanic rock. Breakfast included.'],['Terrantai Lodge','price on request','Historic center, breakfast included, rated 9.2 by guests.'],['Hostal Tulvak Atacama','budget','Twin rooms, breakfast and parking, about a kilometer from the center.']]},
   coy:{n:'Coyhaique',lo:250,hi:330,when:'One night. Pick somewhere you can walk to Mamma Gaucha from.',
     picks:[['El Reloj Hotel','$123 to $159','The pick in most guides. Rated 8.9, breakfast, its own restaurant.'],['Huellas y Senderos Hotel','about $80','Rated 8.9 by nearly 900 guests. The value choice.'],['Nómades Hotel Boutique','about $226','The upscale option in town.']]},
-  trq:{n:'Puerto Río Tranquilo',lo:200,hi:290,when:'A village with about 20 places to stay. Book by mid-2027.',
+  trq:{n:'Puerto Río Tranquilo',lo:135,hi:290,when:'A village with about 20 places to stay. Book by mid-2027.',
+    homes:[['Native-wood cabin by the square','$273 for 3 nights','One block from the town square, with a kitchen. It came up with a three-night minimum. Rated 4.93 by 29 guests.','https://www.airbnb.com/rooms/1080765273269307213'],['Lake-view cabin with lake access','$654 for 2 nights','Two bedrooms, four beds. Rated 4.76 by 50 guests.','https://www.airbnb.com/rooms/11324373']],
     picks:[['Hotel Bacaris','$115 to $210','In the village, close to restaurants and shops. Rated 9.4 on Hotels.com.'],['Tranquilo Austral','about $129','Lake views and parking, under a mile from the cave boats.'],['Chelenko Lodge','about $120','Outside the village, with private decks. Mixed reviews.']]},
   chch:{n:'Chile Chico',lo:110,hi:220,when:'Only needed if you split the Ruta 40 drive.',
     picks:[['Costanera Apart','$90 to $110','Modern apartments on the waterfront with a restaurant downstairs.'],['Los Teros','$90 to $145','A two-bedroom apartment with a kitchen. Fits all four in one booking.'],['Hotel Posada del Río','$75 to $110','On the road to the border, four kilometers out. Fastest start in the morning.']]},
@@ -176,14 +178,18 @@ TRIP.stops = { // lo and hi: two rooms a night, built from the shortlist. Picks:
   greg:{n:'Gobernador Gregores',lo:90,hi:210,when:'Only needed if you split the drive. Three or four real hotels, so book as soon as the split is settled.',
     picks:[['Hotel Parador Ruta 40','about $100','Sixteen rooms, breakfast buffet, parking, restaurants a short walk away.'],['Hotel Cañadón León','price on request','Twenty-six rooms with a restaurant, a bar and a 24-hour desk.'],['Hostería Kaiken Gregores','price on request','A guesthouse with parking. The fallback.']]},
   cha:{n:'El Chaltén',lo:280,hi:500,when:'Peak season in the hiking capital. One 2026 guide prices Senderos near $250 in season, well above its off-season rate.',
+    homes:[['Apartment with mountain views','$746 for 2 nights','Two bedrooms, four beds, a large garden. Rated 4.96 by 94 guests.','https://www.airbnb.com/rooms/15199646'],['House with village views','$874 for 2 nights','Two bedrooms, four beds, a fire pit. Rated 4.9 by 189 guests.','https://www.airbnb.com/rooms/54038113']],
     picks:[['Chaltén Suites Hotel','about $126','On the main street. Rated 8.7.'],['Hostería Senderos','$138 to $250','Twenty-one rooms, mountain views, a wine bar. On every list.'],['Destino Sur Hotel & Spa','from about $150','A pool and a spa for the evening after Laguna Torre.']]},
-  nat:{n:'Puerto Natales',lo:220,hi:350,when:'One night before the park. Plenty of rooms, but the good ones go.',
+  nat:{n:'Puerto Natales',lo:140,hi:350,when:'One night before the park. Plenty of rooms, but the good ones go.',
+    homes:[['Two-story cabin near the waterfront','$139 for 2 nights','Four single beds. Rated 4.94 by 457 guests. One night should cost less.','https://www.airbnb.com/rooms/29860806'],['House with mountain and glacier views','$268 for 2 nights','Fireplace and fire pit. Rated 4.95 by 125 guests.','https://www.airbnb.com/rooms/42485026']],
     picks:[['Hotel Vendaval','$108 to $135','In the center, rated 9.6 or higher on every site that lists it.'],['Hotel Big Sur','$84 to $135','Just below the main square. Breakfast included. Rated 8.8.'],['Hotel Simple Patagonia','$175 to $335','On the fjord three miles out of town. Parking, restaurant, the view.']]},
   park:{n:'Torres del Paine',lo:360,hi:750,when:'The hardest beds of the trip. Río Serrano village has the only mid-range rooms near the park, and it is about 75 minutes by gravel from the towers trailhead.',
+    homes:[['Cabin in Lazo','$1,096 for 2 nights','Tower views and four bunk beds. Rated 4.92 by 26 guests. Check the drive to the trailhead first.','https://www.airbnb.com/rooms/1031262201641715632']],
     picks:[['Morrena Lodge','$164 to $181','Villa Río Serrano. The lowest price near the park with good reviews.'],['Río Serrano Hotel + Spa','$250 to $372','Faces the whole Paine massif. Restaurant and spa.'],['Hotel Las Torres','premium','At the trailhead itself. Saves two and a half hours of driving on hike day.'],['Central Mountain Stay','$230 a bed','Shared rooms beside the trailhead. That is the 2026 to 2027 rate.']]},
   rga:{n:'Río Grande',lo:160,hi:200,when:'A working city and a late arrival. Book by late 2027.',
     picks:[['Links Apart Hotel','$80 to $85','Kitchen, breakfast and parking. Rated 9.4. A mile from the center, so eat before you park.'],['Status Hotel Casino','price on request','Central, with a restaurant, a bar and a 24-hour desk for a 7 pm arrival.']]},
-  ush:{n:'Ushuaia',lo:250,hi:440,when:'The last night and the birthday dinner. January rooms here average $181 to $218.',
+  ush:{n:'Ushuaia',lo:130,hi:440,when:'The last night and the birthday dinner. January rooms here average $181 to $218.',
+    homes:[['Waterfront home on the Beagle Channel','$127 for 1 night','Two bedrooms, two baths, beach access. Rated 4.89 by 90 guests.','https://www.airbnb.com/rooms/792024437416208264'],['Three-bedroom apartment with parking','$200 for 1 night','Two baths, full kitchen. Rated 4.86 by 29 guests.','https://www.airbnb.com/rooms/1455001932447573768']],
     picks:[['Alto Andino','$120 to $145','Walk to the port and the waterfront. Top-floor breakfast room. Rated 9.2.'],['Tierra de Leyendas','about $189','A small boutique hotel with perfect scores from its few reviewers.'],['Los Cauquenes Resort + Spa','$255 to $300','Five stars on the shore of the Beagle Channel, outside town.']]}
 };
 
@@ -240,7 +246,7 @@ TRIP.budget = [
  {id:'drop',n:'One-way drop in Ushuaia',mode:'grp',lo:1750,hi:1750,s:'Quoted',w:'LYS, November 2026.'},
  {id:'fuel',n:'Fuel',mode:'grp',lo:400,hi:600,s:'Estimate',w:'About 1,650 miles at December 2026 pump prices.'},
  {id:'guide',n:'Atacama guide, five days',mode:'grp',lo:2053,hi:2800,s:'Part quoted',w:'$2,053 was for four days. Five-day price pending.'},
- {id:'bed',n:'Lodging, 15 nights',mode:'bed',s:'Estimate',w:'Two rooms a night, priced from the shortlist on each day. January 2028 rates are not on sale yet. Enter real prices as you book.'},
+ {id:'bed',n:'Lodging, 15 nights',mode:'bed',s:'Estimate',w:'Priced from the shortlist on each day: two hotel rooms at the high end, a whole rented place at the low end where one is cheaper. January 2028 rates are not on sale yet.'},
  {id:'parks',n:'Park passes',mode:'pp',lo:80,hi:100,s:'2026 prices',w:'Torres del Paine CLP 48,500 for 2+ days, El Chaltén ARS 50,000.'},
  {id:'boat',n:'Marble Caves boat',mode:'pp',lo:30,hi:70,s:'Estimate',w:'Motorboat at the low end, kayak at the high end.'},
  {id:'ferry',n:'Magellan ferry',mode:'grp',lo:20,hi:40,s:'Estimate',w:'Charged per vehicle.'},
