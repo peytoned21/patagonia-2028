@@ -289,4 +289,8 @@ TRIP.photos = {
  '15':{src:'img/photos/d15.jpg',by:'a Wikimedia Commons contributor',lic:'',url:'https://commons.wikimedia.org/wiki/File:Paso_Garibaldi.JPG',alt:'Ruta 3 winding down from Paso Garibaldi toward a long lake'},
  'b':{src:'img/photos/beagle.jpg',by:'a Wikimedia Commons contributor',lic:'',url:'https://commons.wikimedia.org/wiki/File:Calm_sea,_Beagle_Channel,_Tierra_del_Fuego,_Argentina.jpg',alt:'A small boat on the still Beagle Channel under snow-streaked mountains'}
 };
+{ // small copies for cards and phones, each photo's shape so the page never jumps while it loads, and where to centre a crop
+  const AR = {"beagle": 1.5, "d1": 2.02, "d10": 1.51, "d12": 2.25, "d13": 1.779, "d15": 1.5, "d3": 2.029, "d4": 1.5, "d6": 1.333, "d7": 1.333, "d8s": 1.779, "d9": 1.5}, POS = { 4: '64% 50%', 7: '42% 50%', 10: '72% 42%', 13: '42% 38%', b: '60% 50%' };
+  for (const k in TRIP.photos) { const p = TRIP.photos[k], id = p.src.slice(11, -4); p.sm = p.src.replace('.jpg', '-s.jpg'); p.ar = AR[id]; p.pos = POS[k] || '50% 50%'; }
+}
 TRIP.sky = { desert:['#e9a27c','#f6d9bf','#fff4ea'], lake:['#5aa7bd','#cfe6e6','#ffffff'], steppe:['#7fa6b8','#ecdcb8','#fffaf0'], granite:['#8d86ab','#f0cfc8','#fff3f0'], island:['#5f8597','#cfdcd6','#f5fbff'] };
