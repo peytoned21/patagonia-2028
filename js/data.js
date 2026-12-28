@@ -89,7 +89,7 @@ TRIP.days = [
   title:'Walk to the foot of Cerro Torre',
   body:'No car today. The Laguna Torre trail leaves from the edge of the village and runs up a wide glacial valley to a lake with icebergs in it. Above stands Cerro Torre, a mile-high granite needle that waited until 1974 for an undisputed ascent.',
   sun:['6:10 am','9:51 pm'], moon:58, temp:'64° / 43°F', high:'2,070 ft', hike:'11 mi, 7 to 8 hrs, mostly gentle', stop:'cha',
-  plan:[['8 am','Trailhead at the end of the village'],['Noon','Laguna Torre. Lunch out of the wind'],['4 pm','Back in town'],['Evening','A local beer, properly earned']],
+  plan:[['Evening','A local beer, properly earned']],
   watch:['Foreign visitors now need a park ticket here: ARS 50,000 a day (about $30). Buy it online first.','Check the forecast the night before. If only one day is clear, use it on Fitz Roy.'],
   alt:'Legs gone after the drive? Mirador de los Cóndores is an hour round trip with the whole range in view.',
   pts:[['CHA','El Chaltén'],['TORRE','Laguna Torre']] },
@@ -113,8 +113,8 @@ TRIP.days = [
   title:'The towers',
   body:'The hardest walk of the trip and the reason for the boots. Up the Ascencio valley, through beech forest, then an hour of steep boulders to a green lake with three granite towers standing straight out of it.',
   sun:['6:07 am','9:57 pm'], moon:27, temp:'59° / 43°F', high:'2,900 ft', hike:'12 mi, about 8 hrs, 3,000 ft up', km:120, hrs:2.5, road:'Gravel, to the trailhead and back', stop:'park',
-  plan:[['6:15 am','Drive to the trailhead'],['7:45 am','Start walking'],['Noon','Base of the towers'],['4 pm','Down. Everyone must leave the lookout by 4'],['Evening','Whatever is cold and whatever is hot']],
-  watch:['Last entry to the trail is 10 am, December to February. Aim for two hours earlier.','High wind closes this trail. Ask the rangers the night before.'],
+  plan:[['Evening','Whatever is cold and whatever is hot']],
+  watch:['Last entry from the Laguna Amarga ranger station is 10 am, December to February. Aim for two hours earlier.','High wind closes this trail. Ask the rangers the night before.'],
   alt:'If the last hour is too much, the valley lookout above Chileno still sees the tops of the towers.',
   pts:[['SERR','Río Serrano'],['TH','Trailhead'],['BASE','Base of the towers']] },
 { n:14, date:'2028-01-21', wd:'Fri', label:'Friday, January 21', zone:'island', from:'Torres del Paine', to:'Río Grande', hard:1,
@@ -271,7 +271,7 @@ TRIP.field = {
  rules:['Headlights on, day and night, in both countries.','Do not drink and drive. Argentina’s limit is zero.','Gravel: 35 mph or less, and well back from the car ahead.','Pull fully off for photos. The road edge is soft.','Park nose into the wind and hold the door.','No towing in Argentina. LYS still answers around the clock.','Never leave bags visible in the car.'],
  food:['No fruit, vegetables, meat, dairy, honey or seeds across any border.','Declare anything you are unsure about. Declaring is free; not declaring is a fine.','Allow 60 to 90 minutes a crossing. Everyone walks in with a passport.','Car papers: permit, contract, driver’s license.'],
  say:[['Lleno, por favor','Fill it up, please'],['¿Está abierta la barcaza?','Is the ferry running?'],['¿Cómo está el camino?','How is the road?'],['Se me pinchó una rueda','I have a flat tire'],['¿Dónde hay una gomería?','Where is a tire shop?'],['No llevo alimentos frescos','I am not carrying fresh food'],['Necesito un médico','I need a doctor'],['La cuenta, por favor','The check, please'],['¿Tiene efectivo el cajero?','Does the ATM have cash?']],
- src:[['Trail and park-road lines on the map: © OpenStreetMap contributors','https://www.openstreetmap.org/copyright'],['Ruta 40 distance and fuel','https://www.ruta0.com/ruta/argentina/el-chalten-a-los-antiguos/'],['Ruta 265 distance','https://www.ruta0.com/ruta/chile/puerto-rio-tranquilo-a-chile-chico/'],['El Chaltén to Puerto Natales','https://kimkim.com/ab/el-chalten-to-puerto-natales'],['Border status and hours','https://www.interpatagonia.com/noticias/pasos-fronterizos'],['San Sebastián summer hours','https://www.examedia.com.ar/portada/post/88336043'],['Magellan ferry hours','https://www.interpatagonia.com/noticias/2026/12/04/360-la-barcaza-de-primera-angostura-amplia-su-horario-hasta-la-medianoche'],['Torres del Paine passes','https://wtrektorresdelpaine.com/torres-del-paine-entrance-fee/'],['Base Torres trail hours','https://parquetorresdelpaine.cl/wp-content/uploads/2025/10/Version-en-ingles-Boletin-informativo-pntp-1.pdf'],['El Chaltén park ticket','https://fitzroyexpediciones.com.ar/el-chalten-trekking/'],['SPACE observatory and the full moon','https://www.spaceobs.com/tour.php?lang=en'],['Argentina insurance rule','https://hellosafe.com/travel-insurance/argentina-mandatory-travel-insurance'],['Cueva de las Manos access','https://billiken.lat/?p=124284'],['Where to stay near Torres del Paine','https://inbetweentravels.com/where-to-stay-in-torres-del-paine/'],['Where to stay in El Chaltén','https://inbetweentravels.com/where-to-stay-in-el-chalten/'],['Beds at the towers trailhead','https://lastorres.com/en/refugios/central-mountain-hostel/']]
+ src:[['Laguna Torre distances and times','https://elchalten.com/v4/en/laguna-torre-trek-el-chalten.php'],['Laguna Torre climb by section','https://triptins.com/laguna-torre-hike/'],['Base Torres climb by section','https://triptins.com/mirador-las-torres/'],['Torres del Paine lookout closing times','https://parquetorresdelpaine.cl/wp-content/uploads/2025/10/Version-en-ingles-Boletin-informativo-pntp-1.pdf'],['Trail and park-road lines on the map: © OpenStreetMap contributors','https://www.openstreetmap.org/copyright'],['Ruta 40 distance and fuel','https://www.ruta0.com/ruta/argentina/el-chalten-a-los-antiguos/'],['Ruta 265 distance','https://www.ruta0.com/ruta/chile/puerto-rio-tranquilo-a-chile-chico/'],['El Chaltén to Puerto Natales','https://kimkim.com/ab/el-chalten-to-puerto-natales'],['Border status and hours','https://www.interpatagonia.com/noticias/pasos-fronterizos'],['San Sebastián summer hours','https://www.examedia.com.ar/portada/post/88336043'],['Magellan ferry hours','https://www.interpatagonia.com/noticias/2026/12/04/360-la-barcaza-de-primera-angostura-amplia-su-horario-hasta-la-medianoche'],['Torres del Paine passes','https://wtrektorresdelpaine.com/torres-del-paine-entrance-fee/'],['Base Torres trail hours','https://parquetorresdelpaine.cl/wp-content/uploads/2025/10/Version-en-ingles-Boletin-informativo-pntp-1.pdf'],['El Chaltén park ticket','https://fitzroyexpediciones.com.ar/el-chalten-trekking/'],['SPACE observatory and the full moon','https://www.spaceobs.com/tour.php?lang=en'],['Argentina insurance rule','https://hellosafe.com/travel-insurance/argentina-mandatory-travel-insurance'],['Cueva de las Manos access','https://billiken.lat/?p=124284'],['Where to stay near Torres del Paine','https://inbetweentravels.com/where-to-stay-in-torres-del-paine/'],['Where to stay in El Chaltén','https://inbetweentravels.com/where-to-stay-in-el-chalten/'],['Beds at the towers trailhead','https://lastorres.com/en/refugios/central-mountain-hostel/']]
 };
 /* The road strip on each driving day. surf: one letter per stretch between that day's stops (p paved, g gravel, m part gravel). */
 TRIP.road = {
@@ -303,3 +303,26 @@ TRIP.photos = {
   for (const k in TRIP.photos) { const p = TRIP.photos[k], id = p.src.slice(11, -4); p.sm = p.src.replace('.jpg', '-s.jpg'); p.ar = AR[id]; p.pos = POS[k] || '50% 50%'; }
 }
 TRIP.sky = { desert:['#e9a27c','#f6d9bf','#fff4ea'], lake:['#5aa7bd','#cfe6e6','#ffffff'], steppe:['#7fa6b8','#ecdcb8','#fffaf0'], granite:['#8d86ab','#f0cfc8','#fff3f0'], island:['#5f8597','#cfdcd6','#f5fbff'] };
+
+/* Hike days. Times are minutes: start and rule count from midnight, every "at" counts from the first step.
+   pts are [mile, feet, label, label x, label y, anchor] on a 350 x 216 drawing. Both hikes share one scale. */
+TRIP.hikes = {
+  '10': { start:480, min:420, max:660, rule:840, down:210, end:'Back in town', endNote:'About three and a half hours back',
+    why:'Wherever you are. It puts you back in town by 5:30, with four hours of daylight left.',
+    lead:'Most of the climbing is over in the first two miles. After that it is a valley walk.',
+    note:'One way, drawn to the same scale as the towers. Heights are rounded from trail guides.',
+    pts:[[0,1300,'Trailhead',24,183,'start'],[1.9,1900,'Cerro Torre viewpoint',106,76,'start'],[5.5,2070,'Lake',318,66,'end']], steep:0,
+    first:['Start walking','The end of the village, 1,300 ft'],
+    stops:[[75,'Cerro Torre viewpoint','1,900 ft, mile 1.9'],[225,'De Agostini campsite','Mile 5. Last climb, 15 minutes'],[240,'Laguna Torre','2,070 ft, mile 5.5. Lunch out of the wind']],
+    gate:0, back:60, top:'the lake', late:'Too late for the lake. Make the viewpoint your turnaround.',
+    cut:['Not at the viewpoint by 11:15?','Make that the turnaround. The lake is nearly three hours further, which breaks the 2 pm rule.'] },
+  '13': { start:465, min:420, max:600, rule:840, down:180, end:'Back at the car', endNote:'About three hours down', drive:90,
+    why:'Wherever you are. The park clears the lookout at 4, and this keeps two hours in hand.',
+    lead:'The last mile gains 1,000 feet, about as much as the first three.',
+    note:'One way. Straight lines between four published heights, so small ups and downs are missing.',
+    pts:[[0,430,'Trailhead',24,183,'start'],[3.1,1340,'Refugio Chileno',172,109,'end'],[5,1870,'Boulders',274,79,'end'],[6,2880,'Lookout',326,26,'end']], steep:1,
+    first:['Start walking','430 ft'],
+    stops:[[120,'Refugio Chileno','1,340 ft, mile 3.1'],[195,'Start of the boulders','1,870 ft, mile 5. Be here by 1 pm'],[255,'Base of the towers','2,880 ft, mile 6']],
+    gate:1, back:135, top:'the lookout', late:'Too late for the lookout. Turn around at the boulders.',
+    cut:['Not at the boulders by 1 pm?','Stop there. The lookout is another hour up, which breaks the 2 pm rule.'] }
+};
